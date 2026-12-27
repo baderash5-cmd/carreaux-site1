@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculer mes quantités</title>
+<meta name="description" content="Parterre et faïence, vendus et posés : choisissez vos carreaux, calculez la quantité et demandez un devis.">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#15336A">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Carreaux">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+html{background:#F4F6FA}
+body{margin:0}
+a{color:#1B4586}a:hover{color:#122F5C}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #E8A93B;outline-offset:2px}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+@keyframes line{from{transform:translateY(110%)}}
+@keyframes popA{from{opacity:.2;transform:translateY(16px)}}
+@keyframes popB{from{opacity:.2;transform:translateY(16px)}}
+.up{animation:up .6s cubic-bezier(.2,.8,.2,1) backwards}
+.ln{animation:line .8s .1s cubic-bezier(.16,1,.3,1) backwards}
+.fld{transition:box-shadow .25s,translate .25s}.fld:hover{translate:0 -1px}.fld:focus{box-shadow:0 0 0 5px rgba(27,69,134,.16)}
+.pill{transition:transform .4s cubic-bezier(.3,1.25,.4,1)}
+.room{transition:width .45s cubic-bezier(.2,.8,.2,1),height .45s cubic-bezier(.2,.8,.2,1)}
+.btn{position:relative;overflow:hidden;transition:translate .25s ease-out,scale .15s}
+.btn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transition:left .65s;pointer-events:none}
+.btn:hover::after{left:130%}.btn:active{scale:.97}
+.back{transition:translate .25s,background .25s}.back:hover{translate:-3px 0;background:rgba(255,255,255,.2)!important}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div style="width: 100%; min-height: 100vh; overflow-x: clip; background: #F4F6FA; color: #0E1A30; font-family: Manrope, system-ui, sans-serif">
+<header style="background: radial-gradient(120% 140% at 90% 0%, #2A5CAB 0%, #15336A 50%, #0B1A38 100%); color: #FFFFFF; border-radius: 0 0 28px 28px">
+<div style="max-width: 900px; margin: 0 auto; box-sizing: border-box; height: 92px; display: flex; align-items: center; gap: 14px; padding: 0 20px">
+<a href="/catalogue.html" class="back" aria-label="Retour aux carreaux" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 22px; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; color: #FFFFFF"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></a>
+<h1 style="margin: 0; overflow: hidden; padding-bottom: 4px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 25px; letter-spacing: -0.02em"><span class="ln" style="display: block">Calculer mes quantités</span></h1>
+</div>
+</header>
+<div style="max-width: 900px; margin: 0 auto; box-sizing: border-box; padding: 16px 20px 20px; display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start">
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div class="up" style="display: flex; align-items: center; gap: 12px; padding: 10px; background: #FFFFFF; border-radius: 18px; box-shadow: 0 10px 24px -18px rgba(14,26,48,0.45)">
+<svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true" style="border-radius: 12px; flex-shrink: 0"><rect width="56" height="56" fill="#DDD2C1"></rect><path d="M0 14C14 20 24 6 56 30M4 56C14 34 30 42 40 18" stroke="#B7A790" stroke-width="2" fill="none"></path></svg>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 15px; font-weight: 700">Aspect marbre beige</span>
+<span style="font-size: 13px; color: #4A5568">60×60 · boîte de 1,44 m²</span>
+</div>
+</div>
+<div class="up" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; animation-delay: .08s">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="long" style="font-size: 13px; font-weight: 700">Longueur (m)</label>
+<input id="long" class="fld" type="number" min="0" step="0.1" value="4" style="height: 50px; box-sizing: border-box; width: 100%; padding: 0 16px; border: 1px solid #7E8AA0; border-radius: 14px; background: #FFFFFF; color: #0E1A30; font-family: inherit; font-size: 20px; font-weight: 700">
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="larg" style="font-size: 13px; font-weight: 700">Largeur (m)</label>
+<input id="larg" class="fld" type="number" min="0" step="0.1" value="3" style="height: 50px; box-sizing: border-box; width: 100%; padding: 0 16px; border: 1px solid #7E8AA0; border-radius: 14px; background: #FFFFFF; color: #0E1A30; font-family: inherit; font-size: 20px; font-weight: 700">
+</div>
+</div>
+<div class="up" style="display: flex; flex-direction: column; gap: 6px; animation-delay: .16s">
+<span style="font-size: 13px; font-weight: 700">Type de pose (marge pour les coupes)</span>
+<div style="position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 4px; border-radius: 28px; background: #E2E8F3">
+<span class="pill" id="pill" style="position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 24px; background: #15336A; transform: translateX(0)"></span>
+<button type="button" id="droite" aria-pressed="true" style="position: relative; height: 46px; border: 0; border-radius: 23px; background: transparent; color: #FFFFFF; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Droite +10 %</button>
+<button type="button" id="diagonale" aria-pressed="false" style="position: relative; height: 46px; border: 0; border-radius: 23px; background: transparent; color: #15336A; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Diagonale +15 %</button>
+</div>
+</div>
+</div>
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div class="up" style="background: linear-gradient(150deg, #22529F 0%, #15336A 55%, #0B1A38 100%); color: #FFFFFF; border-radius: 24px; padding: 18px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 22px 36px -22px rgba(11,26,56,0.8); animation-delay: .24s">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<div role="status" style="display: flex; flex-direction: column; overflow: hidden">
+<span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 62px; font-weight: 800; line-height: 1; color: #F4BC55; animation: popA .5s cubic-bezier(.16,1,.3,1)" id="boites">10</span>
+<span style="font-size: 15px; font-weight: 700">boîtes de carreaux</span>
+</div>
+<div aria-hidden="true" style="width: 112px; height: 86px; flex-shrink: 0; display: flex; align-items: center; justify-content: center">
+<div class="room" id="room" style="position: relative; overflow: hidden; width: 108px; height: 81px; border: 2px solid #F4BC55; border-radius: 4px; background: #2F62AE">
+<div id="grid" style="position: absolute; left: 50%; top: 50%; width: 240px; height: 240px; margin: -120px 0 0 -120px; transform: none; background-image: linear-gradient(rgba(255,255,255,0.55) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.55) 1px, transparent 1px); background-size: 16px 16px"></div>
+</div>
+</div>
+</div>
+<div style="display: flex; justify-content: space-between; font-size: 14px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.2)"><span style="color: #D3DEF2">Surface de la pièce</span><span style="font-weight: 700" id="surface">12 m²</span></div>
+<div style="display: flex; justify-content: space-between; font-size: 14px"><span style="color: #D3DEF2">Avec les coupes</span><span style="font-weight: 700" id="avec">13,2 m²</span></div>
+<div style="display: flex; justify-content: space-between; font-size: 14px"><span style="color: #D3DEF2">Colle (sacs de 25 kg)</span><span style="font-weight: 700" id="colle">3</span></div>
+<div style="display: flex; justify-content: space-between; font-size: 14px"><span style="color: #D3DEF2">Joint (sacs de 5 kg)</span><span style="font-weight: 700" id="joint">1</span></div>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 1.45; color: #4A5568">Estimation. Le magasin confirme les quantités et réserve toutes les boîtes dans la même tonalité.</p>
+<a href="/devis.html" class="btn" data-mousemove="pull" data-mouseleave="release" style="display: flex; align-items: center; justify-content: center; height: 54px; border-radius: 27px; background: linear-gradient(135deg, #FFD27A, #E8A93B); color: #0E1A30; font-weight: 700; font-size: 16px; text-decoration: none; box-shadow: 0 14px 26px -12px rgba(201,139,30,0.8)">Demander un devis</a>
+</div>
+</div>
+</div>
+<script>
+const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('[data-mousemove="pull"]').forEach((el) => {
+  el.addEventListener('mousemove', (e) => {
+    if (still()) return;
+    const r = el.getBoundingClientRect();
+    el.style.translate = ((e.clientX - r.left - r.width / 2) * 0.03) + 'px ' + ((e.clientY - r.top - r.height / 2) * 0.12) + 'px';
+  });
+  el.addEventListener('mouseleave', () => { el.style.translate = ''; });
+});
+const $ = (id) => document.getElementById(id);
+let diag = false, last = null, flip = false;
+const num = (v) => Math.max(0, parseFloat(String(v).replace(',', '.')) || 0);
+const up = (x) => Math.max(0, Math.ceil(x - 1e-9));
+const fr = (x) => (Math.round(x * 100) / 100).toLocaleString('fr-FR');
+function update() {
+  const L = num($('long').value), W = num($('larg').value);
+  const surface = L * W, avec = surface * (diag ? 1.15 : 1.10), boites = up(avec / 1.44);
+  if (last !== null && last !== boites) { flip = !flip; $('boites').style.animationName = flip ? 'popB' : 'popA'; }
+  last = boites;
+  $('boites').textContent = boites;
+  $('surface').textContent = fr(surface) + ' m²';
+  $('avec').textContent = fr(avec) + ' m²';
+  $('colle').textContent = up(surface * 5 / 25);
+  $('joint').textContent = up(surface * 0.4 / 5);
+  const scale = L > 0 && W > 0 ? Math.min(108 / L, 82 / W) : 0;
+  $('room').style.width = L * scale + 'px';
+  $('room').style.height = W * scale + 'px';
+  const cell = Math.max(6, 0.6 * scale) + 'px';
+  $('grid').style.backgroundSize = cell + ' ' + cell;
+  $('grid').style.transform = diag ? 'rotate(45deg)' : 'none';
+  $('pill').style.transform = diag ? 'translateX(100%)' : 'translateX(0)';
+  $('droite').style.color = diag ? '#15336A' : '#FFFFFF';
+  $('diagonale').style.color = diag ? '#FFFFFF' : '#15336A';
+  $('droite').setAttribute('aria-pressed', !diag);
+  $('diagonale').setAttribute('aria-pressed', diag);
+}
+$('long').addEventListener('input', update);
+$('larg').addEventListener('input', update);
+$('droite').addEventListener('click', () => { diag = false; update(); });
+$('diagonale').addEventListener('click', () => { diag = true; update(); });
+update();
+</script>
+<script src="/register-sw.js" defer></script>
+</body>
+</html>

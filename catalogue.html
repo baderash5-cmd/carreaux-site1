@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nos carreaux</title>
+<meta name="description" content="Parterre et faïence, vendus et posés : choisissez vos carreaux, calculez la quantité et demandez un devis.">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#15336A">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Carreaux">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+html{background:#F4F6FA}
+body{margin:0}
+a{color:#1B4586}a:hover{color:#122F5C}
+a:focus-visible,button:focus-visible{outline:3px solid #E8A93B;outline-offset:2px}
+@keyframes up{from{opacity:0;transform:translateY(22px)}}
+@keyframes line{from{transform:translateY(110%)}}
+.up{animation:up .6s cubic-bezier(.2,.8,.2,1) backwards}
+.ln{animation:line .8s .1s cubic-bezier(.16,1,.3,1) backwards}
+.chip{transition:background .25s,color .25s,translate .2s,scale .15s}.chip:hover{translate:0 -2px}.chip:active{scale:.95}
+.card{transition:translate .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.card:hover{translate:0 -5px;box-shadow:0 22px 34px -18px rgba(14,26,48,.5)!important}
+.card svg.art{transition:scale .7s cubic-bezier(.2,.8,.2,1)}.card:hover svg.art{scale:1.1}
+.shine{position:absolute;top:0;bottom:0;left:-70%;width:45%;transform:skewX(-18deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);transition:left .7s;pointer-events:none}
+.card:hover .shine{left:140%}
+.back{transition:translate .25s,background .25s}.back:hover{translate:-3px 0;background:rgba(255,255,255,.2)!important}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div style="width: 100%; min-height: 100vh; overflow-x: clip; background: #F4F6FA; color: #0E1A30; font-family: Manrope, system-ui, sans-serif">
+<header style="background: radial-gradient(120% 140% at 90% 0%, #2A5CAB 0%, #15336A 50%, #0B1A38 100%); color: #FFFFFF; border-radius: 0 0 28px 28px">
+<div style="max-width: 1080px; margin: 0 auto; box-sizing: border-box; height: 112px; display: flex; align-items: center; gap: 14px; padding: 0 20px">
+<a href="/" class="back" aria-label="Retour à l'accueil" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 22px; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; color: #FFFFFF"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></a>
+<h1 style="margin: 0; overflow: hidden; padding-bottom: 4px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 32px; letter-spacing: -0.02em"><span class="ln" style="display: block">Nos carreaux</span></h1>
+</div>
+</header>
+<div style="max-width: 1080px; margin: 0 auto">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 20px">
+<button type="button" class="chip" data-cat="tous" aria-pressed="true" style="height: 44px; padding: 0 12px; border-radius: 22px; border: 1px solid #15336A; background: #15336A; color: #FFFFFF; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Tous</button>
+<button type="button" class="chip" data-cat="sol" aria-pressed="false" style="height: 44px; padding: 0 12px; border-radius: 22px; border: 1px solid #C3CDE0; background: #FFFFFF; color: #15336A; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Parterre</button>
+<button type="button" class="chip" data-cat="mur" aria-pressed="false" style="height: 44px; padding: 0 12px; border-radius: 22px; border: 1px solid #C3CDE0; background: #FFFFFF; color: #15336A; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Faïence</button>
+<button type="button" class="chip" data-cat="ext" aria-pressed="false" style="height: 44px; padding: 0 12px; border-radius: 22px; border: 1px solid #C3CDE0; background: #FFFFFF; color: #15336A; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Extérieur</button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(max(160px, 28%), 1fr)); gap: 12px; padding: 0 20px 20px">
+<a data-group="sol" href="/calculateur.html" class="up card" style="display: flex; flex-direction: column; padding: 6px; border-radius: 18px; background: #FFFFFF; text-decoration: none; color: #0E1A30; box-shadow: 0 10px 24px -18px rgba(14,26,48,0.45)">
+<span style="display: block; position: relative; overflow: hidden; border-radius: 13px"><svg class="art" viewBox="0 0 169 128" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="display: block; width: 100%; height: auto; aspect-ratio: 169 / 128"><rect width="169" height="128" fill="#DDD2C1"></rect><path d="M-5 30C30 40 50 18 92 45S150 62 175 52M10 130C35 92 80 104 105 72S140 30 150 -5" stroke="#B7A790" stroke-width="2" fill="none"></path><path d="M40 -5C52 30 30 55 55 90" stroke="#FFFFFF" stroke-width="3" fill="none"></path><path d="M84 0V128M0 84H169" stroke="#F6F2EA" stroke-width="2"></path></svg><span class="shine"></span></span>
+<span style="font-size: 14px; font-weight: 700; line-height: 1.3; padding: 8px 6px 2px">Aspect marbre beige</span>
+<span style="font-size: 12px; color: #4A5568; padding: 0 6px 4px">60×60 · [PRIX] DT/m²</span>
+</a>
+<a data-group="sol" href="/calculateur.html" class="up card" style="display: flex; flex-direction: column; padding: 6px; border-radius: 18px; background: #FFFFFF; text-decoration: none; color: #0E1A30; box-shadow: 0 10px 24px -18px rgba(14,26,48,0.45); animation-delay: .07s">
+<span style="display: block; position: relative; overflow: hidden; border-radius: 13px"><svg class="art" viewBox="0 0 169 128" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="display: block; width: 100%; height: auto; aspect-ratio: 169 / 128"><rect width="169" height="128" fill="#9A9C9E"></rect><g fill="#83868A"><circle cx="20" cy="24" r="6"></circle><circle cx="66" cy="96" r="9"></circle><circle cx="130" cy="30" r="7"></circle><circle cx="148" cy="104" r="5"></circle><circle cx="104" cy="66" r="4"></circle></g><g fill="#B0B2B4"><circle cx="44" cy="54" r="7"></circle><circle cx="116" cy="110" r="6"></circle><circle cx="92" cy="18" r="4"></circle></g><path d="M84 0V128M0 84H169" stroke="#D5D6D8" stroke-width="2"></path></svg><span class="shine"></span></span>
+<span style="font-size: 14px; font-weight: 700; line-height: 1.3; padding: 8px 6px 2px">Grès gris</span>
+<span style="font-size: 12px; color: #4A5568; padding: 0 6px 4px">60×60 · [PRIX] DT/m²</span>
+</a>
+<a data-group="sol" href="/calculateur.html" class="up card" style="display: flex; flex-direction: column; padding: 6px; border-radius: 18px; background: #FFFFFF; text-decoration: none; color: #0E1A30; box-shadow: 0 10px 24px -18px rgba(14,26,48,0.45); animation-delay: .14s">
+<span style="display: block; position: relative; overflow: hidden; border-radius: 13px"><svg class="art" viewBox="0 0 169 128" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="display: block; width: 100%; height: auto; aspect-ratio: 169 / 128"><rect width="169" height="128" fill="#A87C55"></rect><path d="M0 32H169M0 64H169M0 96H169M60 0V32M130 32V64M40 64V96M105 96V128" stroke="#E4D3BF" stroke-width="2"></path><path d="M8 14C50 8 90 24 160 14M10 50C60 42 100 58 165 46M5 80C50 74 90 88 140 78M12 112C60 106 100 120 160 110" stroke="#8C633F" stroke-width="2" fill="none"></path></svg><span class="shine"></span></span>
+<span style="font-size: 14px; font-weight: 700; line-height: 1.3; padding: 8px 6px 2px">Aspect bois</span>
+<span style="font-size: 12px; color: #4A5568; padding: 0 6px 4px">20×120 · [PRIX] DT/m²</span>
+</a>
+<a data-group="mur" href="/calculateur.html" class="up card" style="display: flex; flex-direction: column; padding: 6px; border-radius: 18px; background: #FFFFFF; text-decoration: none; color: #0E1A30; box-shadow: 0 10px 24px -18px rgba(14,26,48,0.45); animation-delay: .21s">
+<span style="display: block; position: relative; overflow: hidden; border-radius: 13px"><svg class="art" viewBox="0 0 169 128" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="display: block; width: 100%; height: auto; aspect-ratio: 169 / 128"><defs><pattern id="bleu" width="42" height="42" patternUnits="userSpaceOnUse"><rect width="42" height="42" fill="#F3F1EA"></rect><path d="M21 4L27 15L38 21L27 27L21 38L15 27L4 21L15 15Z" fill="#1B4586"></path><circle cx="21" cy="21" r="4" fill="#D99A2B"></circle><circle r="8" fill="#2F6FB5"></circle><circle cx="42" r="8" fill="#2F6FB5"></circle><circle cy="42" r="8" fill="#2F6FB5"></circle><circle cx="42" cy="42" r="8" fill="#2F6FB5"></circle><rect width="42" height="42" fill="none" stroke="#C9C3B5"></rect></pattern></defs><rect width="169" height="128" fill="url(#bleu)"></rect></svg><span class="shine"></span></span>
+<span style="font-size: 14px; font-weight: 700; line-height: 1.3; padding: 8px 6px 2px">Faïence motif bleu</span>
+<span style="font-size: 12px; color: #4A5568; padding: 0 6px 4px">20×20 · [PRIX] DT/m²</span>
+</a>
+<a data-group="mur" href="/calculateur.html" class="up card" style="display: flex; flex-direction: column; padding: 6px; border-radius: 18px; background: #FFFFFF; text-decoration: none; color: #0E1A30; box-shadow: 0 10px 24px -18px rgba(14,26,48,0.45); animation-delay: .28s">
+<span style="display: block; position: relative; overflow: hidden; border-radius: 13px"><svg class="art" viewBox="0 0 169 128" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="display: block; width: 100%; height: auto; aspect-ratio: 169 / 128"><rect width="169" height="128" fill="#E7EAEC"></rect><path d="M0 32H169M0 64H169M0 96H169M56 0V32M112 0V32M28 32V64M84 32V64M140 32V64M56 64V96M112 64V96M28 96V128M84 96V128M140 96V128" stroke="#BFC5CB" stroke-width="2"></path></svg><span class="shine"></span></span>
+<span style="font-size: 14px; font-weight: 700; line-height: 1.3; padding: 8px 6px 2px">Faïence blanche brillante</span>
+<span style="font-size: 12px; color: #4A5568; padding: 0 6px 4px">30×60 · [PRIX] DT/m²</span>
+</a>
+<a data-group="ext" href="/calculateur.html" class="up card" style="display: flex; flex-direction: column; padding: 6px; border-radius: 18px; background: #FFFFFF; text-decoration: none; color: #0E1A30; box-shadow: 0 10px 24px -18px rgba(14,26,48,0.45); animation-delay: .35s">
+<span style="display: block; position: relative; overflow: hidden; border-radius: 13px"><svg class="art" viewBox="0 0 169 128" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="display: block; width: 100%; height: auto; aspect-ratio: 169 / 128"><rect width="169" height="128" fill="#E4DCCF"></rect><path d="M2 2H70L58 46L2 40Z" fill="#A9684A"></path><path d="M76 2H167V42L64 48Z" fill="#8F8577"></path><path d="M2 46L56 52L42 126H2Z" fill="#8F8577"></path><path d="M62 53L112 48L126 126H48Z" fill="#BC8A62"></path><path d="M118 48L167 47V126H132Z" fill="#A9684A"></path></svg><span class="shine"></span></span>
+<span style="font-size: 14px; font-weight: 700; line-height: 1.3; padding: 8px 6px 2px">Pierre pour extérieur</span>
+<span style="font-size: 12px; color: #4A5568; padding: 0 6px 4px">45×45 · [PRIX] DT/m²</span>
+</a>
+</div>
+</div>
+</div>
+<script>
+document.querySelectorAll('button[data-cat]').forEach((b) => b.addEventListener('click', () => {
+  const cat = b.dataset.cat;
+  document.querySelectorAll('button[data-cat]').forEach((x) => {
+    const on = x === b;
+    x.setAttribute('aria-pressed', on);
+    x.style.background = on ? '#15336A' : '#FFFFFF';
+    x.style.color = on ? '#FFFFFF' : '#15336A';
+    x.style.borderColor = on ? '#15336A' : '#C3CDE0';
+  });
+  document.querySelectorAll('[data-group]').forEach((c) => {
+    c.style.display = cat === 'tous' || c.dataset.group === cat ? 'flex' : 'none';
+  });
+}));
+</script>
+<script src="/register-sw.js" defer></script>
+</body>
+</html>
